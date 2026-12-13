@@ -13,7 +13,7 @@ interface Props {
   noindex?: boolean;
 }
 
-const { noindex = false, title, description, path = "/", ogImage = "/og/home.png", lang = "zh-CN" } = Astro.props;
+const { noindex = false, title, description, path = "/", ogImage = "/social-card.png", lang = "zh-CN" } = Astro.props;
 const site = Astro.site ?? new URL("https://airdb.dev");
 const canonical = new URL(path, site).href;
 const ogImageUrl = new URL(ogImage, site).href;
@@ -64,11 +64,12 @@ const jsonLd = JSON.stringify({
     <link rel="manifest" href="/manifest.json" />
 
     <link rel="preload" href="/fonts/fraunces-var-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/fraunces-var-italic.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/ibm-plex-sans-var-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/ibm-plex-mono-400-normal.woff2" as="font" type="font/woff2" crossorigin />
 
     <script type="application/ld+json" set:html={jsonLd} />
+
+    <meta name="theme-color" content="#faf6ee" />
+    <meta property="og:image:alt" content="airdb.dev · 开发文档与系统，一个入口。" />
   </head>
   <body>
     <a class="skip-link" href="#main">跳到正文</a>

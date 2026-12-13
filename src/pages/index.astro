@@ -28,7 +28,7 @@ const ACCESS_BADGE: Record<string, string> = {
       <div class="hero-copy">
         <p class="eyebrow reveal">airdb.dev · 研发门户</p>
         <h1 class="reveal">
-          所有研发资产，<br />
+          开发文档与系统，<br />
           <span class="ital">一个入口</span>。
         </h1>
         <p class="lede reveal">
@@ -37,6 +37,7 @@ const ACCESS_BADGE: Record<string, string> = {
         </p>
         <div class="hero-actions reveal">
           <a class="btn btn-solid" href="/docs/">浏览开发文档</a>
+          <a class="btn btn-ghost" href="#systems">查找系统</a>
           <a class="btn btn-ghost" href={SSO_URL} rel="noopener">员工登录</a>
         </div>
         <p class="hero-note reveal">
@@ -107,13 +108,18 @@ const ACCESS_BADGE: Record<string, string> = {
     <div class="shell">
       <header class="section-head">
         <p class="eyebrow">系统导航</p>
-        <h2>资产台账，<span class="ital">以此页为准</span>。</h2>
+        <h2>按名称或域名<span class="ital">查找系统</span>。</h2>
         <p class="section-lede">
-          域名与系统的权威清单。缺项、换域名、下线，直接提 issue 修正——台账错了比没有更糟。
+          查看每个入口的访问权限和迁移状态。发现地址变更，可在页末提交反馈。
         </p>
       </header>
 
-      <div class="ledger">
+      <div id="finder" hidden>
+        <label for="system-query">搜索系统</label>
+        <input type="search" id="system-query" placeholder="例如 GitHub、SSO" aria-controls="system-list" />
+        <span role="status" id="matches"></span>
+      </div>
+      <div id="system-list" class="ledger">
         {SYSTEM_GROUPS.map((g) => (
           <div class="sys-group">
             <div class="sys-head">
@@ -384,3 +390,26 @@ const ACCESS_BADGE: Record<string, string> = {
       });
   </script>
 </ProductLayout>
+
+<style>
+  #finder { margin-bottom: 1.5rem; }
+  #finder input { font: inherit; color: inherit; background: transparent; border: 1px solid currentColor; padding: .7rem; margin: .5rem; max-width: 90%; border-radius: .4rem; }
+  #system-list [hidden] { display: none; }
+</style>
+<script>
+  const input = document.querySelector<HTMLInputElement>('#system-query')!;
+  document.getElementById('finder')!.hidden = false;
+  input.addEventListener('input', () => {
+    const query = input.value.trim().toLowerCase();
+    let count = 0;
+    for (const group of document.querySelectorAll<HTMLElement>('#system-list .sys-group')) {
+      const before = count;
+      for (const item of group.querySelectorAll('li')) {
+        item.hidden = !item.textContent.toLowerCase().includes(query);
+        if (!item.hidden) count++;
+      }
+      group.hidden = before === count;
+    }
+    document.getElementById('matches')!.textContent = count ? `找到 ${count} 个入口` : '未找到系统，请尝试其他名称或清空搜索。';
+  });
+</script>
